@@ -1,0 +1,16 @@
+# Internal Docs
+
+`docs/internal/tun-host.md` 用来纪录 TUN / WireGuard 主机的实际登入资讯与操作备忘，但该档案已加入 `.gitignore`，不会随版本控制分发。
+
+建议内容范例：
+
+```
+# TUN Host Notes (local-only)
+- 用途：...
+- 连线方式：...
+- 工作目录 / 备份流程：...
+- git push 限制 / 其他安全措施：...
+- 变更纪录：...
+```
+
+> 注意：任何含有密码、金钥或伺服器细节的文件都应放在 `.gitignore` 列出的档案中，或改存至密钥管理系统，避免误入 repo。

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">lilo</string>
+    <string name="title_activity_main">lilo</string>
+    <string name="package_name">com.lilo.messenger</string>
+    <string name="custom_url_scheme">com.lilo.messenger</string>
+</resources>

@@ -1,0 +1,136 @@
+# ── Production (default) — lilo API worker ───────────────────────
+# 前端(web/)是独立的 Cloudflare Pages 项目，绑定 c.ybovo.com，其
+# functions/[[path]].ts 把 /api/*、/d1/* 请求反代到本 worker（ORIGIN_API
+# 环境变量指向本 worker 的地址）。本 worker 本身不需要绑定 c.ybovo.com。
+name = "lilo-data"
+main = "src/worker.js"
+compatibility_date = "2025-09-17"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+DOMAIN = "c.ybovo.com"
+OPAQUE_SERVER_ID = "api.c.ybovo.com"
+# Debug endpoints disabled in production (C-2 fix)
+ENABLE_DEBUG_ENDPOINTS = "false"
+NTAG424_KDF = "HKDF"
+NTAG424_SALT = "ybovo.com"
+NTAG424_INFO = "ntag424-slot-0"
+NTAG424_KVER = "1"
+# S3/R2 (non-secret config; access key/secret set via wrangler secret)
+S3_ENDPOINT = "https://7bf8c78924f1b857f8394238cab0b7c7.r2.cloudflarestorage.com"
+S3_REGION = "auto"
+S3_BUCKET = "lilo-media"
+SIGNED_PUT_TTL = "900"
+SIGNED_GET_TTL = "900"
+# Web Push (VAPID) — public key is safe to expose; private key set via wrangler secret
+VAPID_PUBLIC_KEY = "BDhnf9WpO5lsjByOeP4G3Aj4PMJkFSOpju_xjXSApWoNRldrlXl9AOexpcPYY1VZBz-Yf_Wv-HqwprSmzxQNlow"
+VAPID_SUBJECT = "mailto:admin@ybovo.com"
+# VAPID_PRIVATE_KEY → set via: wrangler secret put VAPID_PRIVATE_KEY
+# Comma-separated origins allowed for CORS (M-11 fix)
+CORS_ORIGINS = "https://c.ybovo.com"
+# Cloudflare Turnstile — human verification on username registration.
+# Site key is public (safe to expose to the frontend); leave unset to skip
+# verification entirely (worker.js verifyTurnstile() no-ops without a secret).
+# TURNSTILE_SITE_KEY = "0x4AAAAAAA..."
+# TURNSTILE_SECRET_KEY → set via: wrangler secret put TURNSTILE_SECRET_KEY
+# WebAuthn (Passkey) relying party config. Defaults to DOMAIN if unset.
+WEBAUTHN_RP_ID = "c.ybovo.com"
+WEBAUTHN_ORIGIN = "https://c.ybovo.com"
+
+# ── 本次最小可行部署未启用（无对应密钥/账号）：────────────────────
+# APNs (native iOS push) — APNS_TEAM_ID/APNS_TOPIC/APNS_ENV + secrets
+#   APNS_KEY_P8 / APNS_KEY_ID。缺失时 iOS 推送相关接口直接跳过，不影响
+#   Web 端聊天功能。
+# Genymotion Cloud (云手机 App-as-a-Service) — GENYMOTION_API_KEY +
+#   GENYMOTION_RECIPE_UUID。缺失时相关接口返回错误，不影响核心功能。
+# SAFE Browser Container — 见下方 [[containers]] 段，已停用。
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lilo_db"
+database_id = "eb07224f-c13b-423c-baab-077076afe71e"
+
+[[kv_namespaces]]
+binding = "AUTH_KV"
+id = "8f4199af407b491587be59b394ab6f6d"
+
+# Durable Objects for WebSocket connections (one DO per account)
+# BROWSER_SESSION（SAFE 浏览器容器）本次停用，保留 DO class 以避免
+# migration rollback，与 UAT 环境的既有做法一致。
+[durable_objects]
+bindings = [
+  { name = "ACCOUNT_WS", class_name = "AccountWebSocket" },
+  { name = "RATE_LIMITER", class_name = "RateLimiter" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AccountWebSocket", "RateLimiter"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["BrowserSession"]
+
+# ── SAFE Browser Container：本次最小可行部署停用 ──────────────────
+# 每次 wrangler deploy 都会重新 build/push Dockerfile.safe，显著拖慢部署，
+# 且该功能本次不在部署范围内。停用后 /api/safe/* 会返回 503 NotConfigured
+# （worker.js 里已有 `if (!env.BROWSER_SESSION)` 防御性判断）。
+# 需要时取消下方注释并把 BROWSER_SESSION 加回上面的 durable_objects.bindings。
+# [[containers]]
+# class_name = "BrowserSession"
+# image = "./Dockerfile.safe"
+# max_instances = 10
+
+# ── UAT Environment ─────────────────────────────────────────────
+[env.uat]
+name = "message-data-uat"
+
+[env.uat.vars]
+OPAQUE_SERVER_ID = "uat-api.message.sentry.red"
+ENABLE_DEBUG_ENDPOINTS = "true"
+CORS_ORIGINS = "https://uat-message.sentry.red,sentry-app://app"
+# GENYMOTION_API_KEY → set via: wrangler secret put GENYMOTION_API_KEY --env uat
+GENYMOTION_RECIPE_UUID = "5cd0ab93-5425-4e44-a962-0ab8c3360a97"
+NTAG424_KDF = "HKDF"
+NTAG424_SALT = "sentry.red"
+NTAG424_INFO = "ntag424-slot-0"
+NTAG424_KVER = "1"
+S3_ENDPOINT = "https://436a742b2a3f99a70289f00ca8688b8e.r2.cloudflarestorage.com"
+S3_REGION = "auto"
+S3_BUCKET = "message-media-uat"
+SIGNED_PUT_TTL = "900"
+SIGNED_GET_TTL = "900"
+VAPID_PUBLIC_KEY = "BGNlllC_H-lqHnnKrxT2IhF_5_xei3is_loJHesBmzjhfgmGMwq_nwlVVaKkrOhTnCO9_DeFtlotIl3Oug3eI2k"
+VAPID_SUBJECT = "mailto:admin@sentry.red"
+# VAPID_PRIVATE_KEY → set via: wrangler secret put VAPID_PRIVATE_KEY --env uat
+# APNs — UAT uses the sandbox gateway (development device tokens).
+APNS_TEAM_ID = "HW8N8C46HG"
+APNS_TOPIC = "red.sentry.messenger"
+APNS_ENV = "sandbox"
+# APNS_KEY_P8 / APNS_KEY_ID → wrangler secret put … --env uat
+[[env.uat.d1_databases]]
+binding = "DB"
+database_name = "message_db_uat"
+database_id = "362f2681-29fc-45bf-9e2a-09b9021e6019"
+
+[[env.uat.kv_namespaces]]
+binding = "AUTH_KV"
+id = "3d14a30fff6344c7bb300d175e84b38c"
+
+[env.uat.durable_objects]
+bindings = [
+  { name = "ACCOUNT_WS", class_name = "AccountWebSocket" },
+  { name = "RATE_LIMITER", class_name = "RateLimiter" }
+  # BROWSER_SESSION 隨 [[env.uat.containers]] 一併停用；保留 DO class 以避免
+  # migration rollback。需要時連同下方的 containers 區塊一起取消註解。
+  # , { name = "BROWSER_SESSION", class_name = "BrowserSession" }
+]
+
+# UAT: SAFE Browser Container 暫時停用以加速部署。
+# 每次 wrangler deploy 都會重 build/push Dockerfile.safe，顯著拖慢部署。
+# 注意：停用後 /api/safe/* 在 UAT 會回 503 NotConfigured（worker.js:7738）。
+# 需要時取消下方註解即可恢復。
+# [[env.uat.containers]]
+# class_name = "BrowserSession"
+# image = "./Dockerfile.safe"
+# max_instances = 5
