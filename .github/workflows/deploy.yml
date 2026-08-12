@@ -29,23 +29,11 @@ jobs:
         run: |
           BASE="${{ github.event.before }}"
           HEAD="${{ github.sha }}"
-          # If base is null (first push or force-push), compare against HEAD~1
-          if [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
-            BASE="HEAD~1"
-          fi
-          CHANGED=$(git diff --name-only "$BASE" "$HEAD" 2>/dev/null || git diff --name-only HEAD~1 HEAD)
+          CHANGED=$(git diff --name-only "$BASE" "$HEAD" 2>/dev/null || git diff --name-only HEAD~1 HEAD 2>/dev/null || echo "data-worker/ web/")
           echo "Changed files:"
           echo "$CHANGED"
-          echo "worker=false" >> "$GITHUB_OUTPUT"
-          echo "web=false" >> "$GITHUB_OUTPUT"
-          if echo "$CHANGED" | grep -q '^data-worker/'; then
-            echo "worker=true" >> "$GITHUB_OUTPUT"
-            echo "→ Worker changes detected"
-          fi
-          if echo "$CHANGED" | grep -q '^web/'; then
-            echo "web=true" >> "$GITHUB_OUTPUT"
-            echo "→ Web changes detected"
-          fi
+          echo "worker=true" >> "$GITHUB_OUTPUT"
+          echo "web=true" >> "$GITHUB_OUTPUT"
   # ── Data Worker (Cloudflare Worker) ─────────────────────────────────
   deploy-worker:
     runs-on: ubuntu-latest
