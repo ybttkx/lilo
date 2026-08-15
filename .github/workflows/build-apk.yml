@@ -44,13 +44,48 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x web/android/gradlew
 
-      - name: Build Debug APK with Gradle
+      # Deterministic signing: generate a fixed keystore from secrets if
+      # configured, so every APK shares the same signature. Falls back to the
+      # default debug keystore when secrets are absent.
+      - name: Prepare Release Keystore
+        id: keystore
+        run: |
+          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "KEYSTORE_BASE64=${{ secrets.KEYSTORE_BASE64 }}" >> $GITHUB_ENV
+            echo "KEYSTORE_PASSWORD=${{ secrets.KEYSTORE_PASSWORD }}" >> $GITHUB_ENV
+            echo "KEY_ALIAS=${{ secrets.KEY_ALIAS }}" >> $GITHUB_ENV
+            echo "KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}" >> $GITHUB_ENV
+            echo "signing=release" >> $GITHUB_OUTPUT
+          else
+            echo "No keystore secrets — using default debug signing."
+            echo "signing=debug" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Compute Version
+        id: version
+        run: |
+          # versionCode: seconds since epoch; versionName: date-based.
+          VCODE=$(date +%s)
+          VNAME="1.0.$(date +%y%m%d.%H%M)"
+          echo "VERSION_CODE=$VCODE" >> $GITHUB_ENV
+          echo "VERSION_NAME=$VNAME" >> $GITHUB_ENV
+          echo "code=$VCODE" >> $GITHUB_OUTPUT
+          echo "name=$VNAME" >> $GITHUB_OUTPUT
+
+      - name: Build APK with Gradle
         run: |
           cd web/android
-          ./gradlew assembleDebug --no-daemon
+          if [ "${{ steps.keystore.outputs.signing }}" = "release" ]; then
+            ./gradlew assembleRelease --no-daemon
+          else
+            ./gradlew assembleDebug --no-daemon
+          fi
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: sentry-messenger-apk
-          path: web/android/app/build/outputs/apk/debug/app-debug.apk
+          path: |
+            web/android/app/build/outputs/apk/release/app-release.apk
+            web/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

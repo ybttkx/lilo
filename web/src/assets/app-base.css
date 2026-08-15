@@ -8,9 +8,16 @@
   --muted: #94a3b8;
   --line: rgba(148,163,184,0.12);
   --brand: #f1f5f9;
+  /* Safe-area insets: Capacitor injects --safe-area-inset-* (dp values);
+     fall back to env() when running in a plain browser / webview without
+     the Capacitor SystemBars bridge. */
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-right: env(safe-area-inset-right, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-left: env(safe-area-inset-left, 0px);
   --topbar-height: 64px;
-  --topbar-offset: calc(var(--topbar-height) + env(safe-area-inset-top, 0px));
-  --navbar-height: calc(78px + env(safe-area-inset-bottom, 0px));
+  --topbar-offset: calc(var(--topbar-height) + var(--safe-area-inset-top));
+  --navbar-height: calc(78px + var(--safe-area-inset-bottom));
   --app-height: 100vh;
 }
 
@@ -132,3 +139,4 @@ body {
     transform: translateY(0) scale(1);
   }
 }
+

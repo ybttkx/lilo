@@ -1,4 +1,4 @@
-.messages-pane {
+﻿.messages-pane {
   position: relative;
   height: 100%;
   display: flex;
@@ -516,7 +516,7 @@
   cursor: pointer;
 }
 
-/* ── Ephemeral chat message avatar (red logo + flame ring) ── */
+/* 鈹€鈹€ Ephemeral chat message avatar (red logo + flame ring) 鈹€鈹€ */
 #messagesList.ephemeral-active .message-avatar {
   background: radial-gradient(circle at 50% 60%, rgba(239,68,68,0.18) 0%, rgba(220,38,38,0.06) 60%, transparent 80%);
   position: relative;
@@ -647,7 +647,7 @@
   cursor: pointer;
 }
 
-/* ── Ephemeral inline image (DR-encrypted, no R2) ── */
+/* 鈹€鈹€ Ephemeral inline image (DR-encrypted, no R2) 鈹€鈹€ */
 .eph-inline-image {
   max-width: 240px;
   border-radius: 10px;
@@ -837,7 +837,7 @@
   box-shadow: 0 12px 36px rgba(15, 23, 42, 0.35);
 }
 
-/* ── 桌面端 (Desktop) 聊天主界面与输入框/文件面板置底自适应 ── */
+/* 鈹€鈹€ 妗岄潰绔?(Desktop) 鑱婂ぉ涓荤晫闈笌杈撳叆妗?鏂囦欢闈㈡澘缃簳鑷€傚簲 鈹€鈹€ */
 @media (min-width: 768px) {
   .messages-pane {
     flex-direction: row;
@@ -1038,7 +1038,7 @@
   transform: scale(0.95);
 }
 
-/* ── Transfer progress bar (top-pinned) ─────────────────────────────────── */
+/* 鈹€鈹€ Transfer progress bar (top-pinned) 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
 
 .transfer-progress-container {
   position: sticky;
@@ -1167,7 +1167,7 @@
   background: rgba(239,68,68,0.6);
 }
 
-/* Info (ⓘ) button — toggles detail checklist panel */
+/* Info (鈸? button 鈥?toggles detail checklist panel */
 .transfer-bar-detail-btn {
   flex: 0 0 auto;
   width: 26px;
@@ -1409,7 +1409,7 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: env(safe-area-inset-bottom);
+  bottom: var(--safe-area-inset-bottom);
   z-index: 3;
   flex: 0 0 auto;
   display: flex;
@@ -1577,7 +1577,7 @@
 }
 .toast {
   position: fixed;
-  top: calc(12px + env(safe-area-inset-top, 0px));
+  top: calc(12px + var(--safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
   z-index: 5000;
@@ -1659,7 +1659,7 @@
   text-align: center;
 }
 
-/* ── Ephemeral Chat ── */
+/* 鈹€鈹€ Ephemeral Chat 鈹€鈹€ */
 /* Quick-actions pull-down toggle */
 .quick-actions-toggle {
   display: flex;
@@ -1944,7 +1944,7 @@
   max-width: 380px;
 }
 
-/* Ephemeral session list — always visible when sessions/invites exist */
+/* Ephemeral session list 鈥?always visible when sessions/invites exist */
 .eph-session-list {
   margin-top: 12px;
   margin-bottom: 14px;
@@ -2327,3 +2327,4 @@
 .eph-owner-call-overlay .call-ctrl-btn.active { background: rgba(239,68,68,0.6); }
 .eph-owner-call-overlay .call-ctrl-btn.hangup { background: #ef4444; }
 .eph-owner-call-overlay .call-ctrl-btn.hangup:hover { background: #dc2626; }
+

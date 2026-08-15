@@ -1,4 +1,4 @@
-/* Modal */
+﻿/* Modal */
 .modal {
   position: fixed;
   inset: 0;
@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  padding-top: calc(24px + env(safe-area-inset-top, 0px));
+  padding-top: calc(24px + var(--safe-area-inset-top));
   z-index: 1000;
 }
 
@@ -397,7 +397,7 @@
 }
 /* Ensure all viewer modals are truly edge-to-edge.
    styles.css sets .modal-panel { padding:24px 22px; gap:16px; margin:auto; align-self:center }
-   which leaks into viewer modals — must override ALL of these. */
+   which leaks into viewer modals 鈥?must override ALL of these. */
 .modal.pdf-modal .modal-panel,
 .modal.excel-modal .modal-panel,
 .modal.word-modal .modal-panel,
@@ -414,7 +414,7 @@
   flex-shrink: 1 !important;
 }
 
-/* Hide base modal-head in viewer modals — each viewer has its own toolbar */
+/* Hide base modal-head in viewer modals 鈥?each viewer has its own toolbar */
 .modal.pdf-modal .modal-head,
 .modal.excel-modal .modal-head,
 .modal.word-modal .modal-head,
@@ -740,7 +740,7 @@
   }
 }
 
-/* ── Excel viewer ── */
+/* 鈹€鈹€ Excel viewer 鈹€鈹€ */
 .modal.excel-modal {}
 
 .modal.excel-modal .modal-backdrop { background: #000; opacity: 0.5; }
@@ -874,7 +874,7 @@
   font-size: 13px;
   color: #e2e8f0;
   background: #111827;
-  /* Prevent table/cell dragging — only content scrolling */
+  /* Prevent table/cell dragging 鈥?only content scrolling */
   -webkit-user-drag: none;
   user-select: text;
 }
@@ -913,7 +913,7 @@
   .excel-table td, .excel-table th { padding: 5px 8px; }
 }
 
-/* ── Word viewer ── */
+/* 鈹€鈹€ Word viewer 鈹€鈹€ */
 .modal.word-modal {
   padding: 0;
   padding-top: 0;
@@ -1317,7 +1317,7 @@ h6.word-h { font-size: 9pt; }
   }
 }
 
-/* ── PPTX viewer ── */
+/* 鈹€鈹€ PPTX viewer 鈹€鈹€ */
 .modal.pptx-modal {}
 .modal.pptx-modal .modal-backdrop { background: #000; opacity: 0.6; }
 .modal.pptx-modal .modal-panel {
@@ -1375,7 +1375,7 @@ h6.word-h { font-size: 9pt; }
   .pptx-stage { padding: 44px 0 8px; gap: 6px; }
 }
 
-/* ── ZIP viewer ── */
+/* 鈹€鈹€ ZIP viewer 鈹€鈹€ */
 .modal.zip-modal {}
 .modal.zip-modal .modal-backdrop { background: #000; opacity: 0.5; }
 .modal.zip-modal .modal-panel {
@@ -1660,7 +1660,7 @@ h6.word-h { font-size: 9pt; }
   border-color: rgba(56, 189, 248, 0.25);
 }
 
-/* ── Confirm & Alert modals — compact dark dialogs ── */
+/* 鈹€鈹€ Confirm & Alert modals 鈥?compact dark dialogs 鈹€鈹€ */
 .modal.confirm-modal .modal-panel,
 .modal.alert-modal .modal-panel {
   width: min(300px, 86vw);
@@ -2051,7 +2051,7 @@ h6.word-h { font-size: 9pt; }
   letter-spacing: 0.3px;
 }
 
-/* Video stats overlay — MSE streaming debug info */
+/* Video stats overlay 鈥?MSE streaming debug info */
 .video-stats-toggle {
   position: absolute;
   top: 8px;
@@ -2255,7 +2255,7 @@ h6.word-h { font-size: 9pt; }
   gap: 10px;
 }
 
-/* ── Business Conversation Create Modal ── */
+/* 鈹€鈹€ Business Conversation Create Modal 鈹€鈹€ */
 .modal.biz-conv-create-modal .modal-panel {
   width: min(400px, 92vw);
 }
@@ -2555,7 +2555,7 @@ h6.word-h { font-size: 9pt; }
   line-height: 1.4;
 }
 
-/* ── Business Conversation Info Modal ── */
+/* 鈹€鈹€ Business Conversation Info Modal 鈹€鈹€ */
 .modal.biz-conv-info-modal .modal-panel {
   width: min(400px, 92vw);
 }
@@ -2840,7 +2840,7 @@ h6.word-h { font-size: 9pt; }
   background: rgba(148, 163, 184, 0.2);
 }
 
-/* ── Apps Launcher (App-as-a-Service) ─────────────────────────── */
+/* 鈹€鈹€ Apps Launcher (App-as-a-Service) 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
 
 .apps-header {
   text-align: center;
@@ -3030,3 +3030,4 @@ h6.word-h { font-size: 9pt; }
   color: rgba(148, 163, 184, 0.7);
   letter-spacing: 0.5px;
 }
+

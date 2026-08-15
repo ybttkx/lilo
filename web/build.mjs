@@ -111,9 +111,20 @@ if (cssResult.metafile) {
 }
 
 // --- Copy static assets ---
+// IMPORTANT: exclude the bundled app-bundle.css — esbuild already wrote the
+// minified bundle to dist/assets; copying src/assets over it would replace the
+// bundle with the raw @import entry file (breaking all bundled styles).
 const staticDirs = ['pages', 'assets', 'libs', 'shared', 'locales'];
 for (const dir of staticDirs) {
-  cpSync(resolve(src, dir), resolve(dist, dir), { recursive: true });
+  if (dir === 'assets') {
+    // Copy assets but skip app-bundle.css (esbuild output) to avoid clobbering.
+    for (const entry of readdirSync(resolve(src, dir))) {
+      if (entry === 'app-bundle.css') continue;
+      cpSync(resolve(src, dir, entry), resolve(dist, dir, entry), { recursive: true });
+    }
+  } else {
+    cpSync(resolve(src, dir), resolve(dist, dir), { recursive: true });
+  }
 }
 
 // Copy top-level files

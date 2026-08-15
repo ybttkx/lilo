@@ -7,7 +7,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  padding: calc(12px + var(--safe-area-inset-top)) 16px 12px;
   border-bottom: 1px solid rgba(148,163,184,0.12);
   background: #0f172a;
   box-shadow: 0 4px 16px rgba(0,0,0,0.3);
@@ -358,13 +358,13 @@ body.messages-fullscreen .messages-scroll {
   z-index: 10;
   display: flex;
   justify-content: center;
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  padding: 8px 16px calc(8px + var(--safe-area-inset-bottom));
   /* Transparent above the pill area, solid #0f172a in the safe-area
      zone so Safari's translucent bottom toolbar samples the right color */
   background: linear-gradient(
     to bottom,
-    transparent calc(100% - env(safe-area-inset-bottom, 0px)),
-    #0f172a calc(100% - env(safe-area-inset-bottom, 0px))
+    transparent calc(100% - var(--safe-area-inset-bottom)),
+    #0f172a calc(100% - var(--safe-area-inset-bottom))
   );
   border: none;
   box-shadow: none;

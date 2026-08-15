@@ -1,4 +1,4 @@
-/* ── Video Viewer / Full-Screen Player ── */
+﻿/* 鈹€鈹€ Video Viewer / Full-Screen Player 鈹€鈹€ */
 
 body.vv-open {
   overflow: hidden !important;
@@ -22,7 +22,7 @@ body.vv-open {
   opacity: 1;
 }
 
-/* ── Toolbar (top) ── */
+/* 鈹€鈹€ Toolbar (top) 鈹€鈹€ */
 .vv-toolbar {
   position: relative;
   z-index: 10;
@@ -30,7 +30,7 @@ body.vv-open {
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-top: calc(10px + var(--safe-area-inset-top));
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
   flex-shrink: 0;
   transition: opacity 0.3s ease, transform 0.3s ease;
@@ -60,7 +60,7 @@ body.vv-open {
   flex-shrink: 0;
 }
 
-/* ── Icon Buttons ── */
+/* 鈹€鈹€ Icon Buttons 鈹€鈹€ */
 .vv-btn {
   display: inline-flex;
   align-items: center;
@@ -100,7 +100,7 @@ body.vv-open {
   border-color: rgba(56, 189, 248, 0.4);
 }
 
-/* ── Stage (center) ── */
+/* 鈹€鈹€ Stage (center) 鈹€鈹€ */
 .vv-stage {
   flex: 1;
   display: flex;
@@ -121,7 +121,7 @@ body.vv-open {
   transition: transform 0.25s ease;
 }
 
-/* ── Buffering Overlay ── */
+/* 鈹€鈹€ Buffering Overlay 鈹€鈹€ */
 .vv-buffering {
   position: absolute;
   inset: 0;
@@ -181,7 +181,7 @@ body.vv-open {
   letter-spacing: 0.3px;
 }
 
-/* ── Center Play Button ── */
+/* 鈹€鈹€ Center Play Button 鈹€鈹€ */
 .vv-center-play {
   position: absolute;
   top: 50%;
@@ -205,7 +205,7 @@ body.vv-open {
   transform: translate(-50%, -50%) scale(0.9);
 }
 
-/* ── Stats Panel (base) ── */
+/* 鈹€鈹€ Stats Panel (base) 鈹€鈹€ */
 .vv-stats {
   z-index: 6;
   position: relative;
@@ -260,7 +260,7 @@ body.vv-open {
   height: 14px;
 }
 
-/* ── Landscape video: solid panel anchored to bottom of stage ── */
+/* 鈹€鈹€ Landscape video: solid panel anchored to bottom of stage 鈹€鈹€ */
 .vv-landscape .vv-stats {
   position: absolute;
   bottom: 0;
@@ -274,7 +274,7 @@ body.vv-open {
   border-radius: 0;
 }
 
-/* ── Portrait video: floating semi-transparent overlay ── */
+/* 鈹€鈹€ Portrait video: floating semi-transparent overlay 鈹€鈹€ */
 .vv-portrait .vv-stats {
   position: absolute;
   bottom: 60px;
@@ -293,7 +293,7 @@ body.vv-open {
   bottom: 12px;
 }
 
-/* ── Stats Table ── */
+/* 鈹€鈹€ Stats Table 鈹€鈹€ */
 .vv-stats .stats-table {
   width: 100%;
   border-collapse: collapse;
@@ -420,7 +420,7 @@ body.vv-open {
   height: 18px;
 }
 
-/* ── Custom Controls (bottom) ── */
+/* 鈹€鈹€ Custom Controls (bottom) 鈹€鈹€ */
 .vv-controls {
   position: relative;
   z-index: 10;
@@ -477,7 +477,7 @@ body.vv-open {
   text-align: center;
 }
 
-/* ── Seek Bar ── */
+/* 鈹€鈹€ Seek Bar 鈹€鈹€ */
 .vv-seekbar {
   flex: 1;
   position: relative;
@@ -527,7 +527,7 @@ body.vv-open {
   width: 0%;
 }
 
-/* ── Thumb: logo in circle ── */
+/* 鈹€鈹€ Thumb: logo in circle 鈹€鈹€ */
 .vv-seekbar-thumb {
   position: absolute;
   top: 50%;
@@ -562,13 +562,13 @@ body.vv-open {
   height: 6px;
 }
 
-/* ── Footer ── */
+/* 鈹€鈹€ Footer 鈹€鈹€ */
 .vv-footer {
   position: relative;
   z-index: 10;
   text-align: center;
   padding: 4px 16px;
-  padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(4px + var(--safe-area-inset-bottom));
   font-size: 10px;
   color: rgba(148, 163, 184, 0.35);
   letter-spacing: 0.3px;
@@ -580,3 +580,4 @@ body.vv-open {
 .vv-controls-hidden .vv-footer {
   opacity: 0;
 }
+
