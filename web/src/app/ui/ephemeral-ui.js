@@ -643,13 +643,13 @@ function wsSendJSON(obj) {
 
 // Old inline call functions removed — now powered by standard call pipeline via ephemeral-call-adapter
 
-// Button click handlers — use adapter for calls
-if (voiceCallBtn) voiceCallBtn.addEventListener('click', () => {
-  if (isEphemeralCallMode()) initiateEphemeralCall({ mode: 'voice' });
-});
-if (videoCallBtn) videoCallBtn.addEventListener('click', () => {
-  if (isEphemeralCallMode()) initiateEphemeralCall({ mode: 'video' });
-});
+// Button click handlers — DISABLED: voice/video calling removed from product.
+// if (voiceCallBtn) voiceCallBtn.addEventListener('click', () => {
+//   if (isEphemeralCallMode()) initiateEphemeralCall({ mode: 'voice' });
+// });
+// if (videoCallBtn) videoCallBtn.addEventListener('click', () => {
+//   if (isEphemeralCallMode()) initiateEphemeralCall({ mode: 'video' });
+// });
 
 // Image attach
 if (attachBtn) attachBtn.addEventListener('click', () => fileInput?.click());
@@ -868,13 +868,13 @@ function _enterChat() {
   _bindVisibilityPresence();
 
   if (_webrtcSupported) {
-    // Gesture-unlock: play a silent-ish click to unlock Web Audio API,
-    // then pre-request microphone + camera permissions so call setup is instant.
+    // Gesture-unlock: play a silent-ish click to unlock Web Audio API.
+    // Mic/camera pre-request removed: voice/video calling is disabled.
     _gestureUnlockMedia();
   }
 
-  // Initialize the standard call system for guest use
-  _initCallSystem();
+  // Call system init skipped: voice/video calling has been removed from the product.
+  // _initCallSystem();
 
   // Show "establishing secure connection" system message (before ack arrives)
   if (ephDrState && !keyExchangeComplete) {

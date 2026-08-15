@@ -12,8 +12,10 @@ function cfRandomB64url(bytes) {
 function cfRandomHex(bytes) {
   return Array.from(cfRandomBytes(bytes)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
-// 保留 crypto 引用供 timingSafeEqual / subtle 等 Web Crypto 用途
-const crypto = globalThis.crypto;
+import nodeCrypto from 'node:crypto';
+// node:crypto (nodejs_compat) supplies createHmac/createHash/Buffer; randomBytes
+// stays on the Web Crypto helpers above for Workers compatibility.
+const crypto = nodeCrypto;
 import { toU8Strict } from './u8-strict.js';
 import { createJwt, verifyJwt } from './jwt.js';
 import { jwtVerify, importSPKI, errors as joseErrors } from 'jose';

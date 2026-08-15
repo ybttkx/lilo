@@ -2068,12 +2068,13 @@ const messagesPane = initMessagesPane({
   }
 });
 
-initCallOverlay({ showToast });
-initCallKeyManager();
-initCallMediaSession({
-  sendSignalFn: (type, payload) => sendCallSignal(type, payload),
-  showToastFn: showToast
-});
+// Call system init skipped: voice/video calling has been removed from the product.
+// initCallOverlay({ showToast });
+// initCallKeyManager();
+// initCallMediaSession({
+//   sendSignalFn: (type, payload) => sendCallSignal(type, payload),
+//   showToastFn: showToast
+// });
 initMediaPermissionPrompt();
 
 messagesPane.setBizConvCreateModal(() => bizConvCreateModal.open());
