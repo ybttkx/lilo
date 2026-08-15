@@ -1196,7 +1196,7 @@ function setSafeTabVisible(visible) {
   } else if (!visible && tabs.includes('safe')) {
     tabs.splice(tabs.indexOf('safe'), 1);
     if (currentTab === 'safe') switchTab('drive');
-    safeBrowser.disconnect();
+    if (typeof safeBrowser.stop === 'function') safeBrowser.stop();
   }
 }
 

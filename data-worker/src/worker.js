@@ -1,4 +1,19 @@
-import crypto from 'node:crypto';
+// Cloudflare Workers 使用 Web Crypto API，不支持 node:crypto 的 randomBytes
+// 以下 helper 完全使用 globalThis.crypto（Workers Runtime 内建）
+function cfRandomBytes(size) {
+  const buf = new Uint8Array(size);
+  globalThis.crypto.getRandomValues(buf);
+  return buf;
+}
+function cfRandomB64url(bytes) {
+  return btoa(String.fromCharCode(...cfRandomBytes(bytes)))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function cfRandomHex(bytes) {
+  return Array.from(cfRandomBytes(bytes)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+// 保留 crypto 引用供 timingSafeEqual / subtle 等 Web Crypto 用途
+const crypto = globalThis.crypto;
 import { toU8Strict } from './u8-strict.js';
 import { createJwt, verifyJwt } from './jwt.js';
 import { jwtVerify, importSPKI, errors as joseErrors } from 'jose';
@@ -7710,7 +7725,7 @@ async function handleAuthRoutes(path, method, url, body, req, env, baseUrl) {
     }
 
     // 3) Create session in KV
-    const session = crypto.randomBytes(24).toString('base64url');
+    const session = cfRandomB64url(24);
     await kvPut(env, AUTH_KV_PREFIX_SESS + session, {
       accountToken: data.account_token,
       accountDigest: data.account_digest.toUpperCase(),
@@ -7738,7 +7753,7 @@ async function handleAuthRoutes(path, method, url, body, req, env, baseUrl) {
       return json({ error: 'NotFound' }, { status: 404 });
     }
     let uidHex = String(body?.uid_hex || '').replace(/[^0-9a-f]/gi, '').toUpperCase();
-    if (!uidHex || uidHex.length < 14) uidHex = crypto.randomBytes(7).toString('hex').toUpperCase();
+    if (!uidHex || uidHex.length < 14) uidHex = cfRandomHex(7).toUpperCase();
     else uidHex = uidHex.slice(0, 14);
 
     // Debug counter via KV
@@ -7908,7 +7923,7 @@ async function handleAuthRoutes(path, method, url, body, req, env, baseUrl) {
 
     // 签发和 sdm/exchange 同格式的一次性 session，前端登录页复用同一套
     // unlockAndInit() 流程（设置密码 → wrap MK → 发布 prekeys）。
-    const session = crypto.randomBytes(24).toString('base64url');
+    const session = cfRandomB64url(24);
     await kvPut(env, AUTH_KV_PREFIX_SESS + session, {
       accountToken: account.account_token,
       accountDigest: account.account_digest,
@@ -7939,7 +7954,7 @@ async function handleAuthRoutes(path, method, url, body, req, env, baseUrl) {
     ).bind(uname.lower).first();
     if (!row) return json({ error: 'NotFound', message: 'username not found' }, { status: 404 });
 
-    const session = crypto.randomBytes(24).toString('base64url');
+    const session = cfRandomB64url(24);
     await kvPut(env, AUTH_KV_PREFIX_SESS + session, {
       accountToken: row.account_token,
       accountDigest: row.account_digest,
@@ -7981,7 +7996,7 @@ async function handleAuthRoutes(path, method, url, body, req, env, baseUrl) {
     if (!timingSafeEqual(providedHash, row.recovery_key_hash)) {
       return json({ error: 'Unauthorized', message: 'invalid username or recovery key' }, { status: 401 });
     }
-    const resetToken = `reset-${crypto.randomBytes(24).toString('base64url')}`;
+    const resetToken = `reset-${cfRandomB64url(24)}`;
     await kvPut(env, AUTH_KV_PREFIX_RESET + resetToken, { accountDigest: row.account_digest }, 300);
     return json({ reset_token: resetToken, account_digest: row.account_digest });
   }
@@ -8007,8 +8022,8 @@ async function handleAuthRoutes(path, method, url, body, req, env, baseUrl) {
     const account = await resolveAccount(env, { accountToken, accountDigest });
     if (!account) return json({ error: 'Unauthorized' }, { status: 401 });
 
-    const challenge = crypto.randomBytes(32).toString('base64url');
-    const regSession = `webauthn-reg-${crypto.randomBytes(18).toString('base64url')}`;
+    const challenge = cfRandomB64url(32);
+    const regSession = `webauthn-reg-${cfRandomB64url(18)}`;
     await kvPut(env, AUTH_KV_PREFIX_WEBAUTHN + regSession, { accountDigest, challenge }, WEBAUTHN_SESSION_TTL);
 
     return json({
@@ -8070,8 +8085,8 @@ async function handleAuthRoutes(path, method, url, body, req, env, baseUrl) {
   // navigator.credentials.get() 返回的 credential.id 带到 login-finish 时
   // 服务器再据此查账号。这里只需签发一个挑战。
   if (path === '/api/v1/auth/webauthn/login-init' && method === 'POST') {
-    const challenge = crypto.randomBytes(32).toString('base64url');
-    const loginSession = `webauthn-login-${crypto.randomBytes(18).toString('base64url')}`;
+    const challenge = cfRandomB64url(32);
+    const loginSession = `webauthn-login-${cfRandomB64url(18)}`;
     await kvPut(env, AUTH_KV_PREFIX_WEBAUTHN + loginSession, { challenge }, WEBAUTHN_SESSION_TTL);
     return json({
       webauthn_session: loginSession,
@@ -8242,7 +8257,7 @@ async function handleAuthRoutes(path, method, url, body, req, env, baseUrl) {
 
     const ke2_b64 = Buffer.from(new Uint8Array(initRes.ke2.serialize())).toString('base64');
     const expected_b64 = Buffer.from(new Uint8Array(initRes.expected.serialize())).toString('base64');
-    const opaqueSession = `opaque-${crypto.randomBytes(18).toString('base64url')}`;
+    const opaqueSession = `opaque-${cfRandomB64url(18)}`;
 
     // Store expected in KV, along with account_digest so login-finish can hand
     // the frontend an account_token (username-auth flow needs this to continue

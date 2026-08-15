@@ -1349,7 +1349,10 @@ async function onUnlock() {
     hideLoading();
   }
 
-  if (!getSession()) { log('Run SDM Exchange first.'); return; }
+  if (!getSession()) {
+    log(t('auth.enterUsername') || 'Please enter username and password.');
+    return;
+  }
 
   // 注册成功：先展示恢复密钥模态框，用户确认已保存后才继续走密码设置流程。
   if (pendingRecoveryKey) {
@@ -1520,6 +1523,7 @@ function translateFromObj(obj) {
     }
     return null;
   }
+  if (obj.usernameAuthError) return translateString(obj.usernameAuthError);
   if (obj.exchangeError) return translateString(obj.exchangeError);
   if (obj.unlockError) return translateString(obj.unlockError);
   if (obj.error) {
