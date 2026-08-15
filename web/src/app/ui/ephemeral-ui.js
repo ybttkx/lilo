@@ -924,10 +924,11 @@ function _initCallSystem() {
   });
 }
 
-/** Play short audio to unlock Web Audio via user gesture, then pre-cache media permissions. */
+/** Play short audio to unlock Web Audio via user gesture.
+ *  Mic/camera pre-request removed: voice/video calling is disabled. */
 function _gestureUnlockMedia() {
-  // 1) Unlock Web Audio API with a short sound. Native app plays sounds through
-  //    the shell (AVAudioPlayer), so the WebAudio-unlock hack is unneeded there.
+  // Unlock Web Audio API with a short sound. Native app plays sounds through
+  // the shell (AVAudioPlayer), so the WebAudio-unlock hack is unneeded there.
   if (!isNativeApp()) {
     try {
       const audio = new Audio('/assets/audio/click.mp3');
@@ -935,35 +936,6 @@ function _gestureUnlockMedia() {
       audio.play().catch(() => {});
     } catch {}
   }
-  // 2) Pre-request mic + camera so permissions are cached for call setup.
-  //    NATIVE CALL MODE: skip — native owns capture/permission; a held WebView
-  //    stream (kept alive 60s) would fight the native audio session → silent call.
-  if (isNativeCallMode()) return;
-  navigator.mediaDevices?.getUserMedia?.({ audio: true, video: true })
-    .then(stream => {
-      // Cache the stream reference for first call, stop tracks after a brief moment
-      _cachedMediaStream = stream;
-      setTimeout(() => {
-        if (_cachedMediaStream === stream) {
-          for (const t of stream.getTracks()) t.stop();
-          _cachedMediaStream = null;
-        }
-      }, 60_000); // keep alive for 60s to reuse in first call
-    })
-    .catch(() => {
-      // If video denied, try audio-only
-      navigator.mediaDevices?.getUserMedia?.({ audio: true, video: false })
-        .then(stream => {
-          _cachedMediaStream = stream;
-          setTimeout(() => {
-            if (_cachedMediaStream === stream) {
-              for (const t of stream.getTracks()) t.stop();
-              _cachedMediaStream = null;
-            }
-          }, 60_000);
-        })
-        .catch(() => {}); // both denied — calls will fail gracefully later
-    });
 }
 
 // ── WebRTC support detection ──

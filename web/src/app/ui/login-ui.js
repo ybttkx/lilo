@@ -1037,7 +1037,7 @@ if (btnResetMK) btnResetMK.onclick = () => {
  */
 async function proceedAfterCredentialsReady({ rememberLogin, ...credentials }) {
   try {
-    await ensureAudioPermissionForLogin();
+    // Audio/mic permission pre-request removed: voice/video calling is disabled.
     if (newAccount) {
       resetBootstrapProgress();
       initBootstrapProgress();

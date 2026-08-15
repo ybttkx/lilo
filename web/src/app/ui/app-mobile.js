@@ -1816,8 +1816,9 @@ const mediaPermissionMgr = createMediaPermissionManager({
 });
 let _mediaPermissionNeeded = false;
 const initMediaPermissionPrompt = () => {
-  const result = mediaPermissionMgr.init();
-  _mediaPermissionNeeded = result?.permissionNeeded ?? false;
+  // DISABLED: voice/video calling removed — no microphone/camera permission prompts.
+  _mediaPermissionNeeded = false;
+  return;
 };
 
 const connIndicator = createConnectionIndicator(connectionIndicator);
