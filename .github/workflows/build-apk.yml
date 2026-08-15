@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: 20
           cache: 'npm'
-          cache-dependency-path: tasks/0811-messenger/web/package-lock.json
+          cache-dependency-path: web/package-lock.json
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
@@ -28,29 +28,29 @@ jobs:
 
       - name: Install Web Dependencies
         run: |
-          cd tasks/0811-messenger/web
+          cd web
           npm install
 
       - name: Build Web Bundle
         run: |
-          cd tasks/0811-messenger/web
+          cd web
           npm run build
 
       - name: Sync Capacitor Android Project
         run: |
-          cd tasks/0811-messenger/web
+          cd web
           npx cap sync android
 
       - name: Grant execute permission for gradlew
-        run: chmod +x tasks/0811-messenger/web/android/gradlew
+        run: chmod +x web/android/gradlew
 
       - name: Build Debug APK with Gradle
         run: |
-          cd tasks/0811-messenger/web/android
+          cd web/android
           ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: sentry-messenger-apk
-          path: tasks/0811-messenger/web/android/app/build/outputs/apk/debug/app-debug.apk
+          path: web/android/app/build/outputs/apk/debug/app-debug.apk
