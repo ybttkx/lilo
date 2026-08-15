@@ -1091,7 +1091,14 @@
     // Use same-origin so requests go through Pages proxy,
     // which routes migrated endpoints to Worker and legacy to Node.js.
     // For local dev, override via ?api=https://... query parameter.
-    window.API_ORIGIN = new URLSearchParams(location.search).get('api') || '';
+    // Capacitor Android APK runs on https://localhost — default to production origin.
+    (function () {
+      const isCapacitor = typeof window.Capacitor !== 'undefined'
+        || /Capacitor/i.test(navigator.userAgent || '')
+        || /https:\/\/localhost/i.test(location.origin);
+      window.API_ORIGIN = new URLSearchParams(location.search).get('api')
+        || (isCapacitor ? 'https://c.ybovo.com' : '');
+    })();
     // SAFE Browser Worker URL — set to the deployed safe-worker origin.
     // Empty string = same origin (Pages Function proxy or Service Binding).
     window.SAFE_WORKER_URL = new URLSearchParams(location.search).get('safe') || '';

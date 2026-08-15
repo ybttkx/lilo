@@ -755,7 +755,15 @@
       // Use same-origin so requests go through Pages proxy,
       // which routes migrated endpoints to Worker and legacy to Node.js.
       // For local dev, override via ?api=https://... query parameter.
-      window.API_ORIGIN = params.get('api') || '';
+      // Capacitor Android APK runs on https://localhost — relative paths would
+      // hit the WebView itself, so default API_ORIGIN to the production origin.
+      (function () {
+        const isCapacitor = typeof window.Capacitor !== 'undefined'
+          || /Capacitor/i.test(navigator.userAgent || '')
+          || /https:\/\/localhost/i.test(location.origin);
+        window.API_ORIGIN = new URLSearchParams(location.search).get('api')
+          || (isCapacitor ? 'https://c.ybovo.com' : '');
+      })();
       (function(){
         const overlay = document.getElementById('orientationOverlay');
         const docEl = document.documentElement;

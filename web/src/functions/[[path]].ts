@@ -473,9 +473,11 @@ export const onRequest: PagesFunction<{
 
 
 // Allowed origins for CORS (M-11 fix: whitelist instead of origin reflection)
+// https://localhost is the Capacitor Android WebView origin (androidScheme https).
 const CORS_ALLOWED_ORIGINS = [
   'https://message.sentry.red',
   'https://uat-message.sentry.red',
+  'https://localhost',
 ];
 
 function corsHeaders(req?: Request): Record<string, string> {

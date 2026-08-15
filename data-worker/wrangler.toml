@@ -27,7 +27,8 @@ VAPID_PUBLIC_KEY = "BDhnf9WpO5lsjByOeP4G3Aj4PMJkFSOpju_xjXSApWoNRldrlXl9AOexpcPY
 VAPID_SUBJECT = "mailto:admin@ybovo.com"
 # VAPID_PRIVATE_KEY → set via: wrangler secret put VAPID_PRIVATE_KEY
 # Comma-separated origins allowed for CORS (M-11 fix)
-CORS_ORIGINS = "https://c.ybovo.com"
+# https://localhost is the Capacitor Android WebView origin (androidScheme https).
+CORS_ORIGINS = "https://c.ybovo.com,https://localhost"
 # Cloudflare Turnstile — human verification on username registration.
 # Site key is public (safe to expose to the frontend); leave unset to skip
 # verification entirely (worker.js verifyTurnstile() no-ops without a secret).

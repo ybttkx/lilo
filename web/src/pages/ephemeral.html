@@ -424,7 +424,11 @@
   <!-- Main ephemeral chat logic -->
   <script>
     const params = new URLSearchParams(location.search);
-    window.API_ORIGIN = params.get('api') || '';
+    // Capacitor Android APK runs on https://localhost — default to production origin.
+    const isCapacitor = typeof window.Capacitor !== 'undefined'
+      || /Capacitor/i.test(navigator.userAgent || '')
+      || /https:\/\/localhost/i.test(location.origin);
+    window.API_ORIGIN = params.get('api') || (isCapacitor ? 'https://c.ybovo.com' : '');
   </script>
   <script type="module" src="/app/ui/ephemeral-ui.js"></script>
 </body>
