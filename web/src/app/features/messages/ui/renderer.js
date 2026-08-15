@@ -1289,13 +1289,7 @@ export class MessageRenderer {
 
                 chip.appendChild(textGroup);
 
-                // Click-to-redial: clicking a call-log chip initiates a call of the same type
-                chip.addEventListener('click', () => {
-                    if (this.callbacks.onCallLogRedial) {
-                        this.callbacks.onCallLogRedial({ kind: callKind, msg });
-                    }
-                });
-
+                // Click-to-redial removed: voice/video calling is disabled.
                 li.appendChild(chip);
                 this.listEl.appendChild(li);
                 continue;

@@ -258,11 +258,13 @@ export class ComposerController extends BaseController {
 
     /**
      * Handle call/video button action.
+     * DISABLED: voice/video calling has been removed from the product.
      * @param {string} type - 'call' or 'video'
      */
     async handleConversationAction(type) {
         const state = this.getMessageState();
-
+        // Voice/video calling is disabled — no-op.
+        return;
         // ── Ephemeral conversation: route to ephemeral call system ──
         const ephCtrl = this.deps.controllers?.ephemeral;
         if (state.conversationId && ephCtrl?.isEphemeralConversation?.(state.conversationId)) {

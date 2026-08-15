@@ -1139,7 +1139,8 @@ export class MessageFlowController extends BaseController {
                     onSaveToDrive: (media) => this.deps.controllers?.mediaHandling?.saveToDrive(media),
                     onAvatarClick: ({ avatarUrl, name }) => this.openAvatarPreview(avatarUrl, name),
                     onEphImageClick: ({ url, name }) => this.openAvatarPreview(url, name),
-                    onCallLogRedial: ({ kind }) => this.deps.controllers?.composer?.handleConversationAction?.(kind === 'video' ? 'video' : 'call')
+                    // onCallLogRedial disabled: voice/video calling is removed.
+                    onCallLogRedial: () => {}
                 }
             });
         }
